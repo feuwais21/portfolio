@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact • Fadi Emad Owais</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Contact Fadi Emad Owais</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact">
+      <h2>Get in Touch</h2>
+      <form id="contactForm" novalidate>
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Your Full Name">
+
+        <label for="email">Email address:</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com">
+
+        <label for="country">Country:</label>
+        <select id="country" name="country">
+          <option value="">-- Select your country --</option>
+          <option value="Jordan">Jordan</option>
+          <option value="Saudi Arabia">Saudi Arabia</option>
+          <option value="United Arab Emirates">United Arab Emirates</option>
+          <option value="Qatar">Qatar</option>
+          <option value="Kuwait">Kuwait</option>
+          <option value="Bahrain">Bahrain</option>
+          <option value="Oman">Oman</option>
+          <option value="Palestine">Palestine</option>
+          <option value="Lebanon">Lebanon</option>
+          <option value="Egypt">Egypt</option>
+          <option value="Syria">Syria</option>
+          <option value="Iraq">Iraq</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="message">Comments:</label>
+        <textarea id="message" name="message" placeholder="Write your comments..."></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+
+      <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:feuwais21@cit.just.edu.jo">feuwais21@cit.just.edu.jo</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Fadi Emad Owais</p>
+  </footer>
+
+  <script>
+    (function() {
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault(); // assignment requires JS validation + success alert
+        
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        const country = document.getElementById('country');
+        const message = document.getElementById('message');
+
+        const vals = {
+          fullName: fullName.value.trim(),
+          email: email.value.trim(),
+          country: country.value.trim(),
+          message: message.value.trim()
+        };
+
+        if (!vals.fullName) { alert('Please enter your full name.'); fullName.focus(); return; }
+        if (!vals.email) { alert('Please enter your email address.'); email.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals.email)) { alert('Please enter a valid email address.'); email.focus(); return; }
+        if (!vals.country) { alert('Please select your country.'); country.focus(); return; }
+        if (!vals.message) { alert('Please enter your comments.'); message.focus(); return; }
+
+        // All fields valid → success alert
+        alert('Your form was submitted successfully. Thank you!');
+
+        // Clear form
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
